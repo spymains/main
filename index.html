@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Five Nights at Freddy's 2 - Fan Recreation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen active">
+        <div class="menu-container">
+            <h1 class="title glitch" data-text="FIVE NIGHTS AT FREDDY'S 2">FIVE NIGHTS AT FREDDY'S 2</h1>
+            <p class="subtitle">Fan Recreation</p>
+            <div class="menu-buttons">
+                <button id="new-game-btn" class="menu-btn">New Game</button>
+                <button id="continue-btn" class="menu-btn">Continue</button>
+                <button id="custom-night-btn" class="menu-btn">Custom Night</button>
+                <button id="extras-btn" class="menu-btn">Extras</button>
+            </div>
+            <div class="stars-container" id="stars"></div>
+        </div>
+    </div>
+
+    <!-- Night Intro Screen -->
+    <div id="night-intro" class="screen">
+        <div class="night-text">
+            <span id="night-number">12:00 AM</span>
+            <span id="night-label">Night 1</span>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <!-- Office View -->
+        <div id="office-container">
+            <div id="office-view">
+                <div id="office-left-side" class="office-side"></div>
+                <div id="office-center">
+                    <div id="desk-area">
+                        <div id="fan" class="spinning"></div>
+                        <div id="monitor-button">
+                            <span>▲</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="office-right-side" class="office-side"></div>
+
+                <!-- Left Vent -->
+                <div id="left-vent" class="vent">
+                    <div class="vent-interior"></div>
+                    <div id="left-vent-animatronic" class="vent-animatronic hidden"></div>
+                </div>
+
+                <!-- Right Vent -->
+                <div id="right-vent" class="vent">
+                    <div class="vent-interior"></div>
+                    <div id="right-vent-animatronic" class="vent-animatronic hidden"></div>
+                </div>
+
+                <!-- Hallway -->
+                <div id="hallway">
+                    <div id="hallway-interior">
+                        <div id="hallway-animatronic" class="hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Freddy Mask -->
+                <div id="mask-overlay" class="hidden">
+                    <div class="mask-eye left-eye"></div>
+                    <div class="mask-eye right-eye"></div>
+                    <div class="mask-nose"></div>
+                </div>
+
+                <!-- Flashlight Effect -->
+                <div id="flashlight-beam" class="hidden"></div>
+
+                <!-- Animatronic Attack Overlays -->
+                <div id="attack-overlay" class="hidden"></div>
+            </div>
+
+            <!-- HUD Elements -->
+            <div id="hud">
+                <div id="time-display">
+                    <span id="current-time">12 AM</span>
+                </div>
+                <div id="night-display">
+                    <span>Night </span><span id="current-night">1</span>
+                </div>
+                <div id="battery-display">
+                    <div class="battery-icon">
+                        <div id="battery-level"></div>
+                    </div>
+                    <span id="battery-text">100%</span>
+                </div>
+            </div>
+
+            <!-- Control Buttons -->
+            <div id="controls">
+                <button id="mask-btn" class="control-btn">
+                    <span class="btn-icon">🎭</span>
+                    <span class="btn-label">MASK</span>
+                </button>
+                <button id="flashlight-btn" class="control-btn">
+                    <span class="btn-icon">🔦</span>
+                    <span class="btn-label">LIGHT</span>
+                </button>
+                <button id="left-vent-btn" class="control-btn vent-btn">
+                    <span class="btn-icon">◀</span>
+                    <span class="btn-label">L.VENT</span>
+                </button>
+                <button id="right-vent-btn" class="control-btn vent-btn">
+                    <span class="btn-icon">▶</span>
+                    <span class="btn-label">R.VENT</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Camera System -->
+        <div id="camera-system" class="hidden">
+            <div id="camera-static" class="static-overlay"></div>
+            <div id="camera-view">
+                <div id="camera-feed">
+                    <div id="camera-content"></div>
+                    <div id="camera-animatronic" class="hidden"></div>
+                </div>
+                <div id="camera-label">CAM 01</div>
+                <div id="recording-indicator">
+                    <span class="rec-dot"></span> REC
+                </div>
+            </div>
+
+            <!-- Camera Map -->
+            <div id="camera-map">
+                <div class="map-layout">
+                    <!-- Show Stage -->
+                    <button class="cam-btn" data-cam="01" style="top: 5%; left: 40%;">01</button>
+                    <!-- Game Area -->
+                    <button class="cam-btn" data-cam="02" style="top: 20%; left: 25%;">02</button>
+                    <!-- Prize Corner -->
+                    <button class="cam-btn" data-cam="03" style="top: 20%; left: 55%;">03</button>
+                    <!-- Main Hall -->
+                    <button class="cam-btn" data-cam="04" style="top: 35%; left: 40%;">04</button>
+                    <!-- Parts/Service -->
+                    <button class="cam-btn" data-cam="05" style="top: 35%; left: 15%;">05</button>
+                    <!-- Party Room 1 -->
+                    <button class="cam-btn" data-cam="06" style="top: 50%; left: 20%;">06</button>
+                    <!-- Party Room 2 -->
+                    <button class="cam-btn" data-cam="07" style="top: 50%; left: 60%;">07</button>
+                    <!-- Party Room 3 -->
+                    <button class="cam-btn" data-cam="08" style="top: 65%; left: 25%;">08</button>
+                    <!-- Party Room 4 -->
+                    <button class="cam-btn" data-cam="09" style="top: 65%; left: 55%;">09</button>
+                    <!-- Left Air Vent -->
+                    <button class="cam-btn vent-cam" data-cam="10" style="top: 80%; left: 20%;">10</button>
+                    <!-- Right Air Vent -->
+                    <button class="cam-btn vent-cam" data-cam="11" style="top: 80%; left: 60%;">11</button>
+                    <!-- Office Entrance -->
+                    <button class="cam-btn" data-cam="12" style="top: 80%; left: 40%;">12</button>
+                </div>
+                <div class="map-legend">
+                    <span>CLICK TO CHANGE VIEW</span>
+                </div>
+            </div>
+
+            <!-- Music Box Control -->
+            <div id="music-box-control">
+                <div class="music-box-label">MUSIC BOX</div>
+                <div id="music-box-meter">
+                    <div id="music-box-level"></div>
+                </div>
+                <button id="wind-music-box">WIND UP</button>
+                <div id="puppet-warning" class="hidden">⚠ WARNING</div>
+            </div>
+
+            <!-- Close Camera Button -->
+            <div id="close-camera">
+                <span>▼ CLOSE</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Jump Scare Screen -->
+    <div id="jumpscare-screen" class="screen hidden">
+        <div id="jumpscare-container">
+            <div id="jumpscare-animatronic"></div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over" class="screen hidden">
+        <div class="game-over-content">
+            <h2 class="game-over-text glitch" data-text="GAME OVER">GAME OVER</h2>
+            <button id="retry-btn" class="menu-btn">Try Again</button>
+            <button id="menu-btn" class="menu-btn">Main Menu</button>
+        </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="victory-screen" class="screen hidden">
+        <div class="victory-content">
+            <h2 class="victory-text">6 AM</h2>
+            <p class="victory-subtitle" id="victory-message">Night Complete!</p>
+            <button id="next-night-btn" class="menu-btn">Continue</button>
+        </div>
+    </div>
+
+    <!-- Custom Night Screen -->
+    <div id="custom-night-screen" class="screen hidden">
+        <h2>Custom Night</h2>
+        <div id="animatronic-sliders">
+            <!-- Will be populated by JS -->
+        </div>
+        <div class="custom-night-buttons">
+            <button id="start-custom-btn" class="menu-btn">Start</button>
+            <button id="back-custom-btn" class="menu-btn">Back</button>
+        </div>
+        <div id="presets">
+            <button class="preset-btn" data-preset="easy">Easy</button>
+            <button class="preset-btn" data-preset="medium">Medium</button>
+            <button class="preset-btn" data-preset="hard">Hard</button>
+            <button class="preset-btn" data-preset="nightmare">20/20/20/20</button>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="ambience-audio" loop></audio>
+    <audio id="music-box-audio" loop></audio>
+    <audio id="jumpscare-audio"></audio>
+    <audio id="static-audio" loop></audio>
+    <audio id="mask-audio"></audio>
+    <audio id="flashlight-audio"></audio>
+    <audio id="vent-audio"></audio>
+    <audio id="phone-audio"></audio>
+    <audio id="victory-audio"></audio>
+
+    <script src="game.js"></script>
+</body>
+</html>
